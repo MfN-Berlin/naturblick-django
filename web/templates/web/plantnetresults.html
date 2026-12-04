@@ -13,6 +13,27 @@
 <div class="plantnet-table-view">
   <table>
     <caption>
+      Spread factor
+    </caption>
+    <tr>
+      <td>Species multilier: </td>
+      <td>{{ species_multiplier }}</td>
+    </tr>
+    <tr>
+      <td>Species:</td>
+      <td>{{ species_multiplied|floatformat:5 }} ({{ species_spread_factor|floatformat:5 }})</td>
+    <tr>
+      <td>Genus:</td>
+      <td>{{ genus_spread_factor|floatformat:5 }}</td>
+    </tr>
+    <tr>
+      <td>Show genus:</td>
+      <td>{{ show_genus }}</td>
+    </tr>
+  </table>
+
+  <table>
+    <caption>
       Species
     </caption>
     <thead>
