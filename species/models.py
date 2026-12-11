@@ -246,7 +246,9 @@ class Species(models.Model):
             if rank in ('subspecies', 'form', 'variety'):
                 accepted_colid = parent_colid
 
-            accepted_colid = find_next_accepted(accepted_colid)
+            # Only resolve accepted when species is a synonym
+            if accepted_colid:
+                accepted_colid = find_next_accepted(accepted_colid)
 
             if not (self.sciname == sciname or self.sciname == re.sub(MATCH_COL_PAREN, "", sciname) or self.sciname == sciname.replace("subsp. ", "")):
                 raise ValidationError({
