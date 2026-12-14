@@ -292,9 +292,6 @@ class Species(models.Model):
                     "gbifusagekey": f"{self.gbifusagekey} could not be validated as a valid GBIF usage key (GBIF returned {response.status_code})"})
 
         else:
-            if self.birdnetid:
-                raise ValidationError(
-                    {"birdnetid": "Birdnetid must NOT be set for a species without gbifusagekey"})
 
             if self.plantnetpowoid:
                 raise ValidationError(
