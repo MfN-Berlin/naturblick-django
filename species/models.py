@@ -291,12 +291,6 @@ class Species(models.Model):
                 raise ValidationError({
                     "gbifusagekey": f"{self.gbifusagekey} could not be validated as a valid GBIF usage key (GBIF returned {response.status_code})"})
 
-        else:
-
-            if self.plantnetpowoid:
-                raise ValidationError(
-                    {"plantnetpowoid": "Plantnetpowoid must NOT be set for a species without gbifusagekey"})
-
     def generate_id_for_new_species(self):
         if not self.speciesid:
             prefix = f'{self.group}_ffff'
