@@ -348,7 +348,7 @@ def create_tables(sqlite_cursor):
         "CREATE TABLE `groups` (`name` TEXT NOT NULL, `nature` TEXT, `gername` TEXT, `engname` TEXT, `has_portraits` INTEGER NOT NULL, `is_fieldbookfilter` INTEGER NOT NULL, `has_characters` INTEGER NOT NULL, PRIMARY KEY(`name`));"
     )
     sqlite_cursor.execute(
-        "CREATE TABLE `species` (`rowid` INTEGER NOT NULL, `group_id` TEXT NOT NULL, `sciname` TEXT NOT NULL, `gername` TEXT, `engname` TEXT, `wikipedia` TEXT, `image_url` TEXT, `image_url_orig` TEXT, `image_url_owner` TEXT, `image_url_owner_link` TEXT, `image_url_source` TEXT, `image_url_license` TEXT, `female_image_url` TEXT, `gersynonym` TEXT, `engsynonym` TEXT, `red_list_germany` TEXT, `iucn_category` TEXT, `old_species_id` TEXT NOT NULL, `accepted` INTEGER, `gersearchfield` TEXT, `engsearchfield` TEXT, `genus_id` INTEGER, PRIMARY KEY(`rowid`), FOREIGN KEY(`group_id`) REFERENCES `groups`(`name`));"
+        "CREATE TABLE `species` (`rowid` INTEGER NOT NULL, `group_id` TEXT NOT NULL, `sciname` TEXT NOT NULL, `gername` TEXT, `engname` TEXT, `wikipedia` TEXT, `image_url` TEXT, `image_url_orig` TEXT, `image_url_owner` TEXT, `image_url_owner_link` TEXT, `image_url_source` TEXT, `image_url_license` TEXT, `female_image_url` TEXT, `gersynonym` TEXT, `engsynonym` TEXT, `red_list_germany` TEXT, `iucn_category` TEXT, `old_species_id` TEXT NOT NULL, `accepted` INTEGER, `gersearchfield` TEXT, `engsearchfield` TEXT, `genus_id` INTEGER, PRIMARY KEY(`rowid`), FOREIGN KEY(`group_id`) REFERENCES `groups`(`name`), FOREIGN KEY(`genus_id`) REFERENCES `species`(`rowid`));"
     )
     sqlite_cursor.execute("CREATE INDEX idx_species_gername ON species(gername);")
     sqlite_cursor.execute("CREATE INDEX idx_species_engname ON species(engname);")
