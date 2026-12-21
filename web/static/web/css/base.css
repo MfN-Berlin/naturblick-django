@@ -251,6 +251,7 @@ svg {
     column-gap: var(--gutterwidth);
     row-gap: var(--gutterwidth);
     grid-template-columns: repeat(min(var(--max-columns),3), 1fr);
+    align-items: start;
 }
 
 .columns-2 {
@@ -258,6 +259,12 @@ svg {
     column-gap: var(--gutterwidth);
     row-gap: var(--gutterwidth);
     grid-template-columns: repeat(min(var(--max-columns),2), 1fr);
+    align-items: start;
+}
+
+.inline-link {
+    margin-top: var(--default-pad);
+    display: inline-block;
 }
 
 .text-container {
