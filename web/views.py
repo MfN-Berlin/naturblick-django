@@ -936,6 +936,7 @@ def speciesaudiorecognition(request):
 
 class ViewResultsForm(forms.Form):
     device_identifier = forms.CharField(label="Device identifier", max_length=100)
+    species_multiplier = forms.FloatField(label="Species multiplier", min_value=0)
 
 @login_required(login_url='/admin/login/')
 def plantnetdemo(request):
@@ -944,6 +945,7 @@ def plantnetdemo(request):
         form = ViewResultsForm(request.POST)
         if form.is_valid():
             request.session['device_identifier'] = form.cleaned_data['device_identifier']
+            request.session['species_multiplier'] = form.cleaned_data['species_multiplier']
             observations = requests.put(
                 f"{settings.PLAYBACK_URL}obs/androidsync",
                 files= {'operations': (None, json.dumps({"operations": [], "syncInfo": {"deviceIdentifier": request.session['device_identifier']}}))},
@@ -968,12 +970,20 @@ def plantnetdemo(request):
 @login_required(login_url='/admin/login/')
 def plantnetresults(request, thumbnail_id):
     plantnet_data = requests.get(f"{settings.PLAYBACK_URL}highertaxonsimageid?mediaId={thumbnail_id}").json()
+    species_multiplier = request.session['species_multiplier'] or 1.0
+    species_spread_factor = plantnet_data["results"][0]["score"] - plantnet_data["results"][1]["score"]
+    genus_spread_factor = plantnet_data["otherResults"]["genus"][0]["score"] - plantnet_data["otherResults"]["genus"][1]["score"]
     return render(
         request,
         "web/plantnetresults.html",
         context={
             "thumbnail_id": thumbnail_id,
-            "pn": plantnet_data
+            "pn": plantnet_data,
+            "species_spread_factor": species_spread_factor,
+            "species_multiplied": species_spread_factor * species_multiplier,
+            "species_multiplier": species_multiplier,
+            "genus_spread_factor": genus_spread_factor,
+            "show_genus": (species_spread_factor * species_multiplier) < genus_spread_factor
         })
 
 @login_required(login_url='/admin/login/')
